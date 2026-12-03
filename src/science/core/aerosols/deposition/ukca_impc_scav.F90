@@ -410,7 +410,7 @@ USE ukca_setup_indices, ONLY:                                                  &
     nmasimscnnaccsol, nmasimscnncorsol, nmasimscdusupins,                      &
     nmasimscmpaitsol, nmasimscmpaccsol, nmasimscmpcorsol,                      &
     nmasimscmpaitins, nmasimscmpaccins, nmasimscmpcorins,                      &
-    nmasimscmpsupins
+    nmasimscmpsupins, nmasimscssaitsol
 
 USE yomhook,            ONLY: lhook, dr_hook
 USE parkind1,           ONLY: jprb, jpim
@@ -803,6 +803,9 @@ IF (glomap_config%l_fix_ukca_impscav) THEN
                       bud_aer_mas(jl,nmasimscocaitins)+dm(icp)
                 END IF
                 IF (icp == cp_cl) THEN
+                  IF ((imode == mode_ait_sol) .AND. (nmasimscssaitsol > 0))    &
+                    bud_aer_mas(jl,nmasimscssaitsol)=                          &
+                      bud_aer_mas(jl,nmasimscssaitsol)+dm(icp)
                   IF ((imode == mode_acc_sol) .AND. (nmasimscssaccsol > 0))    &
                     bud_aer_mas(jl,nmasimscssaccsol)=                          &
                       bud_aer_mas(jl,nmasimscssaccsol)+dm(icp)
@@ -1171,6 +1174,9 @@ ELSE ! l_fix_ukca_impscav
                      bud_aer_mas(jl,nmasimscocaitins)+dm(icp)
                 END IF
                 IF (icp == cp_cl) THEN
+                  IF ((imode == mode_ait_sol) .AND. (nmasimscssaitsol > 0))    &
+                    bud_aer_mas(jl,nmasimscssaitsol)=                          &
+                     bud_aer_mas(jl,nmasimscssaitsol)+dm(icp)
                   IF ((imode == mode_acc_sol) .AND. (nmasimscssaccsol > 0))    &
                     bud_aer_mas(jl,nmasimscssaccsol)=                          &
                      bud_aer_mas(jl,nmasimscssaccsol)+dm(icp)
