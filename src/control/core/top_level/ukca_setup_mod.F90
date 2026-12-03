@@ -1220,10 +1220,14 @@ END IF
 ! Settings for managing photolysis environmental driver
 ! requirements on behalf of external UKCA Photolysis code
 
-IF (ukca_config%i_ukca_chem /= i_ukca_chem_off) THEN
+! The defaults are set regardless of whether chemistry is on, so that
+! comparisons of i_photol_scheme with the (unset) option codes in the
+! environmental driver logic cannot evaluate as true when both are imdi.
 
-  ukca_config%i_photol_scheme = 0
-  ukca_config%i_photol_scheme_off = 0
+ukca_config%i_photol_scheme = 0
+ukca_config%i_photol_scheme_off = 0
+
+IF (ukca_config%i_ukca_chem /= i_ukca_chem_off) THEN
 
   IF (PRESENT(i_photol_scheme)) THEN
 
